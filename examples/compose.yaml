@@ -1,0 +1,21 @@
+# Build the image on the NAS from the repository root before installing this app.
+services:
+  wtrlcd:
+    image: wtrlcd:local
+    pull_policy: never
+    restart: unless-stopped
+    env_file:
+      - /mnt/POOL/wtrlcd/.env
+    environment:
+      TZ: Etc/UTC                # Set your local time zone for quiet hours.
+      # SSL_CERT_FILE: /config/ca.pem  # For a private CA, also mount its PEM below.
+    devices:
+      - /dev/serial/by-id/usb-Synwit_USB_Virtual_COM-if00:/dev/wtrlcd
+    group_add:
+      - "20"                     # Replace with the numeric group owning the device.
+    volumes:
+      - /mnt/POOL/wtrlcd/config.toml:/config/config.toml:ro
+      # - /mnt/POOL/wtrlcd/ca.pem:/config/ca.pem:ro
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]

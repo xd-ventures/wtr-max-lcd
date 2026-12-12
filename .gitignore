@@ -1,0 +1,9 @@
+preview/
+.venv/
+__pycache__/
+*.egg-info/
+dist/
+.pytest_cache/
+live.png
+config.local.toml
+.env

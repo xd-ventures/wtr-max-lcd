@@ -1,0 +1,40 @@
+[project]
+name = "wtrlcd"
+version = "0.0.1"
+description = "Calm status display for the AOOSTAR WTR Max front LCD on TrueNAS, with ntfy messages"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "(MIT OR Apache-2.0) AND LicenseRef-DejaVu"
+license-files = ["LICENSE-MIT", "LICENSE-APACHE", "THIRD-PARTY-NOTICES.md", "src/wtrlcd/fonts/LICENSE-DejaVu.txt"]
+dependencies = ["pillow>=10", "websockets>=13"]
+
+[project.urls]
+Repository = "https://github.com/xd-ventures/wtr-max-lcd"
+
+[project.scripts]
+wtrlcd = "wtrlcd.__main__:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/wtrlcd"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src/wtrlcd",
+    "/tests",
+    "/docs/main-screen.png",
+    "/examples/config.toml",
+    "/examples/compose.yaml",
+    "/Dockerfile",
+    "/.dockerignore",
+    "/uv.lock",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,29 @@
+# Example configuration. Secrets do not go here; pass them as environment variables:
+#   WTRLCD_TRUENAS_API_KEY, WTRLCD_NTFY_TOPIC, WTRLCD_NTFY_TOKEN
+
+[panel]
+device = "/dev/wtrlcd"    # Container path from compose.yaml
+# rotate = 180
+
+[truenas]
+url = "wss://nas.example.org/api/current"
+verify_tls = true         # Use the NAS hostname on its TLS certificate
+# poll_seconds = 10
+
+[display]
+quiet_hours = [23, 7]     # screen off from 23:00 to 07:00 local time; [] disables
+wake_level = "warning"    # "warning", "failure" or "never"
+
+[ntfy]
+server = "https://ntfy.sh"
+wake_priority = 4         # messages with this priority or higher show during quiet hours
+
+[alarms]
+bay_count = 6
+disk_temp_warning = 50
+pool_usage_warning = 0.85
+
+# Disk serial number -> drive bay, counted from the left.
+[bays]
+# "SERIAL-FOR-BAY-1" = 1
+# "SERIAL-FOR-BAY-2" = 2

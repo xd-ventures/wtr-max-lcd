@@ -1,0 +1,7 @@
+.venv
+preview
+.git
+__pycache__
+config.local.toml
+.env
+tests
